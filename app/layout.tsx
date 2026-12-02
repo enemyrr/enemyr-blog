@@ -4,6 +4,7 @@ import { Inter } from 'next/font/google';
 import { Analytics } from '@vercel/analytics/react';
 import { DebugThemeToggle } from '@/components/debug-theme-toggle';
 import { CommandMenu } from '@/components/command-menu';
+import { LetterGame } from '@/components/letter-game';
 
 const inter = Inter({ subsets: ['latin'] });
 
@@ -27,8 +28,8 @@ export default function RootLayout({
   return (
     <html lang="en" className={`${inter.className} light`}>
       <body className="antialiased tracking-tight">
-        <div className="min-h-dvh bg-background px-6 py-10 text-foreground md:px-10 md:py-14">
-          <div className="mx-auto flex max-w-2xl flex-col gap-10">
+        <div className="flex min-h-dvh flex-col bg-background before:flex-1 after:flex-[3] px-6 py-10 text-foreground md:px-10 md:py-14">
+          <div data-letter-game="" className="mx-auto flex w-full max-w-2xl flex-col gap-6">
             <header className="space-y-1">
               <a href="/" className="text-base font-medium text-foreground">
                 Andreas Enemyr
@@ -38,6 +39,7 @@ export default function RootLayout({
             <main className="[&>*:first-child]:mt-0">{children}</main>
           </div>
           <CommandMenu />
+          <LetterGame />
           <Analytics />
           {/**{process.env.NODE_ENV === 'development' && <DebugThemeToggle />}*/}
         </div>

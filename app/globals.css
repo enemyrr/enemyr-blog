@@ -61,6 +61,13 @@ body {
   text-rendering: optimizeLegibility;
 }
 
+/* Letters are drawn on the game canvas while playing */
+[data-letter-game='on'] *,
+[data-letter-game='on'] *::marker {
+  color: transparent !important;
+  text-decoration-color: transparent !important;
+}
+
 .text-copy {
   color: var(--text-color);
 }
